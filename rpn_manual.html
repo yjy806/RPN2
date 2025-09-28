@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <title>rpn_manual.nim</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🐳</text></svg>">
+  <meta content="text/html; charset=utf-8" http-equiv="content-type">
+  <meta content="width=device-width, initial-scale=1" name="viewport">
+  <meta content="nimib 0.3.12" name="generator">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)"
+  href="https://cdn.jsdelivr.net/gh/highlightjs/highlight.js/src/styles/night-owl.css">
+<link rel="stylesheet" media="(prefers-color-scheme: light), (prefers-color-scheme: no-preference)"
+  href="https://cdn.jsdelivr.net/gh/highlightjs/highlight.js/src/styles/atom-one-light.css">
+    <script src="https://cdn.jsdelivr.net/gh/pietroppeter/nimib@main/assets/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+
+  <style>
+.nb-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nb-small {
+  font-size: 0.8rem;
+}
+button.nb-small {
+  float: right;
+  padding: 2px;
+  padding-right: 5px;
+  padding-left: 5px;
+}
+section#source {
+  display:none
+}
+pre > code {
+  font-size: 1.2em;
+}
+.nb-output {
+  line-height: 1.15;
+}
+figure {
+  margin: 2rem 0;
+}
+figcaption {
+  text-align: center;
+}
+  
+</style>
+  
+</head>
+<body>
+<header>
+<div class="nb-box">
+  <span><a href=".">🏡</a></span>
+  <span><code>rpn_manual.nim</code></span>
+  <span></span>
+</div>
+<hr>
+</header><main>
+<style>
+pre code { border-radius: 4px 4px 0 0; }
+pre { border: 1px solid #809eb7; border-radius: 4px 4px 0 0; margin-bottom: 0; }
+pre.nb-output { border: 1px solid #809eb7; border-radius: 0 0 8px 8px; border-top: none;
+  padding: 0.8em; margin-top: 0; overflow-x: auto; }
+</style>
+<h1>《RPN计算器_C++编程》</h1>
+<ul>
+<li>作者：yujingyi</li>
+<li>版本：24.0</li>
+</ul>
+<p>本教程中的所有代码示例，均遵循 C++11 语言风格指南。</p>
+<h2>目录:</h2>
+<ol>
+<li>安装和编译指南</li>
+<li>基本使用示例</li>
+<li>核心操作指令</li>
+<li>支持的操作说明</li>
+<li>错误处理说明</li>
+</ol>
+<p><a name="安装和编译指南"></a >
+<br></p>
+<h3>安装和编译指南</h3>
+<hr />
+<ul>
+<li>环境依赖：
+Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取）。<br>
+注：原需求中的Nim及Nimib非本C++程序编译运行必需依赖。<br></li>
+<li>安装命令：
+<ul>
+<li>安装编译器：通过<code>build-essential</code>包一键安装g++及相关工具，自动配置环境变量。</li>
+<li>（可选）安装Git：用于从仓库克隆代码。</li>
+</ul>
+</li>
+<li>编译代码：
+在代码文件目录下执行编译命令，生成可执行文件。</li>
+</ul>
+<p><a name="基本使用示例"></a >
+<br></p>
+<h3>基本使用示例</h3>
+<hr />
+<ul>
+<li>
+<p>启动计算器：在可执行文件所在目录执行以下命令
+<code>./rpn_calc</code></p>
+</li>
+<li>
+<p>简单加法运算（计算 5 + 3）：</p>
+<blockquote>
+<p>输入：5 3 +<br>
+输出：结果: 8<br>
+原理：依次将 5、3 压入栈，遇到 + 时弹出 3 和 5，计算 5+3 后将结果压栈。<br></p>
+</blockquote>
+</li>
+<li>
+<p>混合运算（计算 (12 + 3) + (7 * 7)，对应后缀表达式 12 3 + 7 7 * +）：</p>
+<blockquote>
+<p>输入：12 3 + 7 7 * +<br>
+输出：结果: 55<br></p>
+</blockquote>
+</li>
+<li>
+<p>查看栈状态与清空：</p>
+<blockquote>
+<p>输入：10 20 30<br>
+输入：d<br>
+输出：Current stack: 30 20 10 <br>
+输入：c<br>
+输出：Stack cleared.<br></p>
+</blockquote>
+</li>
+<li>
+<p>退出计算器：</p>
+<blockquote>
+<p>输入：q<br></p>
+</blockquote>
+</li>
+</ul>
+<p><a name="核心操作指令"></a >
+<br></p>
+<h3>核心操作指令</h3>
+<hr />
+<p>计算器运行时支持以下单字符指令，输入后直接回车执行：</p>
+<ul>
+<li>c：清空栈中所有元素，重置计算状态。
+<blockquote>
+<p>示例流程：
+输入：先执行运算（如 5 3 +），再输入 c
+输出：Stack cleared.</p>
+</blockquote>
+</li>
+<li>d：显示当前栈内元素（从栈顶到栈底顺序）。
+<blockquote>
+<p>示例流程：
+输入：依次输入 10 20 30，再输入 d
+输出：Current stack: 30 20 10</p>
+</blockquote>
+</li>
+<li>q：退出计算器程序。
+<blockquote>
+<p>示例流程：
+输入：q
+输出：程序终止，终端退出</p>
+</blockquote>
+</li>
+</ul>
+<p><a name="支持的操作说明"></a >
+<br></p>
+<h3>支持的操作说明</h3>
+<hr />
+<ul>
+<li>四则运算：
+<ul>
+<li>加法（+）：
+<blockquote>
+<p>输入：5 3 +
+输出：结果: 8
+原理：依次压入 5、3，遇 <code>+</code> 弹出计算求和。</p>
+</blockquote>
+</li>
+<li>减法（-）：
+<blockquote>
+<p>输入：8 3 -
+输出：结果: 5
+原理：依次压入 8、3，遇 <code>-</code> 弹出计算求差（前数减后数）。</p>
+</blockquote>
+</li>
+<li>乘法（*）：
+<blockquote>
+<p>输入：4 5 *
+输出：结果: 20
+原理：依次压入 4、5，遇 <code>*</code> 弹出计算求积。</p>
+</blockquote>
+</li>
+<li>除法（/）：
+<blockquote>
+<p>输入：10 2 /
+输出：结果: 5
+原理：依次压入 10、2，遇 <code>/</code> 弹出计算求商（前数除后数，需确保除数非 0）。</p>
+</blockquote>
+</li>
+</ul>
+</li>
+<li>高级运算（sqrt，计算平方根）：
+<blockquote>
+<p>输入：16 sqrt
+输出：结果: 4
+原理：压入 16，遇 <code>sqrt</code> 弹出计算平方根。</p>
+</blockquote>
+</li>
+<li>历史记录（history，查看计算记录）：
+<blockquote>
+<p>输入：先执行 5 3 +、8 2 *，再输入 history
+输出：显示过往计算步骤与结果（需程序支持记录功能）。</p>
+</blockquote>
+</li>
+<li>退出程序（q）：
+<blockquote>
+<p>输入：q
+输出：程序终止，终端退出。</p>
+</blockquote>
+</li>
+</ul>
+<p><a name="错误处理说明"></a >
+<br></p>
+<h3>错误处理说明</h3>
+<hr />
+<ul>
+<li>除法除数为 0：
+<blockquote>
+<p>输入：10 0 /<br>
+输出：Error: Division by zero<br>
+处理：程序提示错误并清空栈，需重新输入合法运算。<br></p>
+</blockquote>
+</li>
+<li>操作数不足：
+<blockquote>
+<p>输入：5 +<br>
+输出：Error: Not enough operands for addition<br>
+处理：程序提示错误并清空栈，需补充足够操作数后再运算。<br></p>
+</blockquote>
+</li>
+<li>无效输入：
+<blockquote>
+<p>输入：abc<br>
+输出：Error: Invalid input: abc<br>
+处理：程序提示错误并清空栈，需输入数字或合法操作符。<br></p>
+</blockquote>
+</li>
+</ul>
+</main>
+<footer>
+<div class="nb-box">
+  <span><span class="nb-small">made with <a href="https://pietroppeter.github.io/nimib/">nimib 🐳</a></span></span>
+  <span></span>
+  <span><button class="nb-small" id="show" onclick="toggleSourceDisplay()">Show Source</button></span>
+</div>
+</footer>
+<section id="source">
+<pre><code class="nohighlight nim hljs"><span class="hljs-keyword">import</span> std/strutils
+<span class="hljs-keyword">import</span> nimib
+<span class="hljs-keyword">import</span> ./theme/codeOutput
+
+<span class="hljs-keyword">var</span> nbToc: <span class="hljs-type">NbBlock</span>
+
+<span class="hljs-keyword">template</span> addToc =
+  newNbBlock(<span class="hljs-string">&quot;nbText&quot;</span>, <span class="hljs-literal">false</span>, nb, nbToc, <span class="hljs-string">&quot;&quot;</span>):
+    nbToc.output = <span class="hljs-string">&quot;## 目录:</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
+
+<span class="hljs-keyword">template</span> nbNewSection(name:<span class="hljs-built_in">string</span>) =
+  <span class="hljs-keyword">let</span> anchorName = name.toLower.replace(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-string">&quot;-&quot;</span>)
+  nbText <span class="hljs-string">&quot;&lt;a name=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&lt;/a &gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&lt;br&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">### &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">---&quot;</span>
+  nbToc.output.add <span class="hljs-string">&quot;1. &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
+
+<span class="hljs-keyword">template</span> nbSubSection(name:<span class="hljs-built_in">string</span>) =
+  <span class="hljs-keyword">let</span> anchorName = name.toLower.replace(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-string">&quot;-&quot;</span>)
+  nbText <span class="hljs-string">&quot;&lt;a name=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&lt;/a &gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&lt;br&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">#### &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">---&quot;</span>
+  nbToc.output.add <span class="hljs-string">&quot;    * &lt;a href=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">#&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&quot;</span> &amp; name &amp; <span class="hljs-string">&quot;&lt;/a &gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
+
+<span class="hljs-keyword">template</span> nbQuoteBlock(code: <span class="hljs-built_in">untyped</span>) =
+  nbText <span class="hljs-string">&quot;&lt;blockquote&gt;&quot;</span>
+  code
+  nbText <span class="hljs-string">&quot;&lt;/blockquote&gt;&quot;</span>
+
+nbInit <span class="hljs-comment"># ----------------------------- START ----------------------------------</span>
+initCodeTheme()
+
+nbText: <span class="hljs-string">&quot;&quot;&quot;
+《RPN计算器_C++编程》
+=======================================
+
+- 作者：yujingyi
+- 版本：24.0
+
+本教程中的所有代码示例，均遵循 C++11 语言风格指南。&quot;&quot;&quot;</span>
+
+
+addToc()
+
+nbNewSection <span class="hljs-string">&quot;安装和编译指南&quot;</span>
+nbText(<span class="hljs-string">&quot;&quot;&quot;
+- 环境依赖：
+  Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取）。&lt;br&gt;
+  注：原需求中的Nim及Nimib非本C++程序编译运行必需依赖。&lt;br&gt;
+- 安装命令：
+  - 安装编译器：通过`build-essential`包一键安装g++及相关工具，自动配置环境变量。
+  - （可选）安装Git：用于从仓库克隆代码。
+- 编译代码：
+  在代码文件目录下执行编译命令，生成可执行文件。
+&quot;&quot;&quot;</span>)
+
+
+nbNewSection <span class="hljs-string">&quot;基本使用示例&quot;</span>
+nbText(<span class="hljs-string">&quot;&quot;&quot;
+- 启动计算器：在可执行文件所在目录执行以下命令
+  `./rpn_calc`
+
+- 简单加法运算（计算 5 + 3）：
+  &gt;输入：5 3 +&lt;br&gt;
+  &gt;输出：结果: 8&lt;br&gt;
+  原理：依次将 5、3 压入栈，遇到 + 时弹出 3 和 5，计算 5+3 后将结果压栈。&lt;br&gt;
+
+- 混合运算（计算 (12 + 3) + (7 * 7)，对应后缀表达式 12 3 + 7 7 * +）：
+  &gt;输入：12 3 + 7 7 * +&lt;br&gt;
+  &gt;输出：结果: 55&lt;br&gt;
+
+- 查看栈状态与清空：
+  &gt;输入：10 20 30&lt;br&gt;
+  &gt;输入：d&lt;br&gt;
+  &gt;输出：Current stack: 30 20 10 &lt;br&gt;
+  &gt;输入：c&lt;br&gt;
+  &gt;输出：Stack cleared.&lt;br&gt;
+
+- 退出计算器：
+  &gt;输入：q&lt;br&gt;
+&quot;&quot;&quot;</span>)
+
+nbNewSection <span class="hljs-string">&quot;核心操作指令&quot;</span>
+nbText(<span class="hljs-string">&quot;&quot;&quot;
+计算器运行时支持以下单字符指令，输入后直接回车执行：
+- c：清空栈中所有元素，重置计算状态。
+  &gt; 示例流程：
+  &gt; 输入：先执行运算（如 5 3 +），再输入 c
+  &gt; 输出：Stack cleared.
+- d：显示当前栈内元素（从栈顶到栈底顺序）。
+  &gt; 示例流程：
+  &gt; 输入：依次输入 10 20 30，再输入 d
+  &gt; 输出：Current stack: 30 20 10
+- q：退出计算器程序。
+  &gt; 示例流程：
+  &gt; 输入：q
+  &gt; 输出：程序终止，终端退出
+&quot;&quot;&quot;</span>)
+
+
+nbNewSection <span class="hljs-string">&quot;支持的操作说明&quot;</span>
+nbText(<span class="hljs-string">&quot;&quot;&quot;
+- 四则运算：
+  - 加法（+）：
+    &gt; 输入：5 3 +
+    &gt; 输出：结果: 8
+    原理：依次压入 5、3，遇 `+` 弹出计算求和。
+  - 减法（-）：
+    &gt; 输入：8 3 -
+    &gt; 输出：结果: 5
+    原理：依次压入 8、3，遇 `-` 弹出计算求差（前数减后数）。
+  - 乘法（*）：
+    &gt; 输入：4 5 *
+    &gt; 输出：结果: 20
+    原理：依次压入 4、5，遇 `*` 弹出计算求积。
+  - 除法（/）：
+    &gt; 输入：10 2 /
+    &gt; 输出：结果: 5
+    原理：依次压入 10、2，遇 `/` 弹出计算求商（前数除后数，需确保除数非 0）。
+- 高级运算（sqrt，计算平方根）：
+    &gt; 输入：16 sqrt
+    &gt; 输出：结果: 4
+    原理：压入 16，遇 `sqrt` 弹出计算平方根。
+- 历史记录（history，查看计算记录）：
+    &gt; 输入：先执行 5 3 +、8 2 *，再输入 history
+    &gt; 输出：显示过往计算步骤与结果（需程序支持记录功能）。
+- 退出程序（q）：
+    &gt; 输入：q
+    &gt; 输出：程序终止，终端退出。
+&quot;&quot;&quot;</span>)
+
+
+
+nbNewSection <span class="hljs-string">&quot;错误处理说明&quot;</span>
+nbText(<span class="hljs-string">&quot;&quot;&quot;
+- 除法除数为 0：
+  &gt; 输入：10 0 /&lt;br&gt;
+  &gt; 输出：Error: Division by zero&lt;br&gt;
+  处理：程序提示错误并清空栈，需重新输入合法运算。&lt;br&gt;
+- 操作数不足：
+  &gt; 输入：5 +&lt;br&gt;
+  &gt; 输出：Error: Not enough operands for addition&lt;br&gt;
+  处理：程序提示错误并清空栈，需补充足够操作数后再运算。&lt;br&gt;
+- 无效输入：
+  &gt; 输入：abc&lt;br&gt;
+  &gt; 输出：Error: Invalid input: abc&lt;br&gt;
+  处理：程序提示错误并清空栈，需输入数字或合法操作符。&lt;br&gt;
+&quot;&quot;&quot;</span>)
+
+nbSave
+</code></pre>
+</section><script>
+function toggleSourceDisplay() {
+  var btn = document.getElementById("show")
+  var source = document.getElementById("source");
+  if (btn.innerHTML=="Show Source") {
+    btn.innerHTML = "Hide Source";
+    source.style.display = "block";
+  } else {
+    btn.innerHTML = "Show Source";
+    source.style.display = "none";
+  }
+}
+</script></body>
+</html>
