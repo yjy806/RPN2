@@ -53,7 +53,7 @@ figcaption {
 <div class="nb-box">
   <span><a href=".">🏡</a></span>
   <span><code>rpn_manual.nim</code></span>
-  <span></span>
+  <span><a href="https://github.com/yjy806/RPN"><svg aria-hidden="true" width="1.2em" height="1.2em" style="vertical-align: middle;" preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="#000"></path></svg></a></span>
 </div>
 <hr>
 </header><main>
@@ -69,15 +69,15 @@ pre.nb-output { border: 1px solid #809eb7; border-radius: 0 0 8px 8px; border-to
 <li>版本：24.0</li>
 </ul>
 <p>本教程中的所有代码示例，均遵循 C++11 语言风格指南。</p>
-<h2>目录:</h2>
+<h2>Содержание:</h2>
 <ol>
-<li>安装和编译指南</li>
-<li>基本使用示例</li>
-<li>核心操作指令</li>
-<li>支持的操作说明</li>
-<li>错误处理说明</li>
+<li><a href="#安装和编译指南">安装和编译指南</a></li>
+<li><a href="#基本使用示例">基本使用示例</a></li>
+<li><a href="#核心操作指令">核心操作指令</a></li>
+<li><a href="#支持的操作说明">支持的操作说明</a></li>
+<li><a href="#错误处理说明">错误处理说明</a></li>
 </ol>
-<p><a name="安装和编译指南"></a >
+<p><a name="安装和编译指南"></a>
 <br></p>
 <h3>安装和编译指南</h3>
 <hr />
@@ -94,7 +94,7 @@ Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取�
 <li>编译代码：
 在代码文件目录下执行编译命令，生成可执行文件。</li>
 </ul>
-<p><a name="基本使用示例"></a >
+<p><a name="基本使用示例"></a>
 <br></p>
 <h3>基本使用示例</h3>
 <hr />
@@ -135,7 +135,7 @@ Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取�
 </blockquote>
 </li>
 </ul>
-<p><a name="核心操作指令"></a >
+<p><a name="核心操作指令"></a>
 <br></p>
 <h3>核心操作指令</h3>
 <hr />
@@ -163,7 +163,7 @@ Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取�
 </blockquote>
 </li>
 </ul>
-<p><a name="支持的操作说明"></a >
+<p><a name="支持的操作说明"></a>
 <br></p>
 <h3>支持的操作说明</h3>
 <hr />
@@ -220,7 +220,7 @@ Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取�
 </blockquote>
 </li>
 </ul>
-<p><a name="错误处理说明"></a >
+<p><a name="错误处理说明"></a>
 <br></p>
 <h3>错误处理说明</h3>
 <hr />
@@ -264,17 +264,17 @@ Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取�
 
 <span class="hljs-keyword">template</span> addToc =
   newNbBlock(<span class="hljs-string">&quot;nbText&quot;</span>, <span class="hljs-literal">false</span>, nb, nbToc, <span class="hljs-string">&quot;&quot;</span>):
-    nbToc.output = <span class="hljs-string">&quot;## 目录:</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
+    nbToc.output = <span class="hljs-string">&quot;## Содержание:</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
 
 <span class="hljs-keyword">template</span> nbNewSection(name:<span class="hljs-built_in">string</span>) =
   <span class="hljs-keyword">let</span> anchorName = name.toLower.replace(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-string">&quot;-&quot;</span>)
-  nbText <span class="hljs-string">&quot;&lt;a name=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&lt;/a &gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&lt;br&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">### &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">---&quot;</span>
-  nbToc.output.add <span class="hljs-string">&quot;1. &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
+  nbText <span class="hljs-string">&quot;&lt;a name=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&lt;/a&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&lt;br&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">### &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">---&quot;</span>
+  nbToc.output.add <span class="hljs-string">&quot;1. &lt;a href=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">#&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&quot;</span> &amp; name &amp; <span class="hljs-string">&quot;&lt;/a&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
 
 <span class="hljs-keyword">template</span> nbSubSection(name:<span class="hljs-built_in">string</span>) =
   <span class="hljs-keyword">let</span> anchorName = name.toLower.replace(<span class="hljs-string">&quot; &quot;</span>, <span class="hljs-string">&quot;-&quot;</span>)
-  nbText <span class="hljs-string">&quot;&lt;a name=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&lt;/a &gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&lt;br&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">#### &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">---&quot;</span>
-  nbToc.output.add <span class="hljs-string">&quot;    * &lt;a href=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">#&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&quot;</span> &amp; name &amp; <span class="hljs-string">&quot;&lt;/a &gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
+  nbText <span class="hljs-string">&quot;&lt;a name=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&lt;/a&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&lt;br&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">#### &quot;</span> &amp; name &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\n</span><span class="hljs-meta">\n</span><span class="hljs-string">---&quot;</span>
+  nbToc.output.add <span class="hljs-string">&quot;    * &lt;a href=</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">#&quot;</span> &amp; anchorName &amp; <span class="hljs-string">&quot;</span><span class="hljs-meta">\&quot;</span><span class="hljs-string">&gt;&quot;</span> &amp; name &amp; <span class="hljs-string">&quot;&lt;/a&gt;</span><span class="hljs-meta">\n</span><span class="hljs-string">&quot;</span>
 
 <span class="hljs-keyword">template</span> nbQuoteBlock(code: <span class="hljs-built_in">untyped</span>) =
   nbText <span class="hljs-string">&quot;&lt;blockquote&gt;&quot;</span>
@@ -296,7 +296,7 @@ nbText: <span class="hljs-string">&quot;&quot;&quot;
 
 addToc()
 
-nbNewSection <span class="hljs-string">&quot;安装和编译指南&quot;</span>
+nbNewSection( <span class="hljs-string">&quot;安装和编译指南&quot;</span>) 
 nbText(<span class="hljs-string">&quot;&quot;&quot;
 - 环境依赖：
   Ubuntu 64位系统，需安装g++编译器、Git（可选，用于代码获取）。&lt;br&gt;
@@ -309,7 +309,7 @@ nbText(<span class="hljs-string">&quot;&quot;&quot;
 &quot;&quot;&quot;</span>)
 
 
-nbNewSection <span class="hljs-string">&quot;基本使用示例&quot;</span>
+nbNewSection( <span class="hljs-string">&quot;基本使用示例&quot;</span>)
 nbText(<span class="hljs-string">&quot;&quot;&quot;
 - 启动计算器：在可执行文件所在目录执行以下命令
   `./rpn_calc`
@@ -334,7 +334,7 @@ nbText(<span class="hljs-string">&quot;&quot;&quot;
   &gt;输入：q&lt;br&gt;
 &quot;&quot;&quot;</span>)
 
-nbNewSection <span class="hljs-string">&quot;核心操作指令&quot;</span>
+nbNewSection( <span class="hljs-string">&quot;核心操作指令&quot;</span>)
 nbText(<span class="hljs-string">&quot;&quot;&quot;
 计算器运行时支持以下单字符指令，输入后直接回车执行：
 - c：清空栈中所有元素，重置计算状态。
@@ -352,7 +352,7 @@ nbText(<span class="hljs-string">&quot;&quot;&quot;
 &quot;&quot;&quot;</span>)
 
 
-nbNewSection <span class="hljs-string">&quot;支持的操作说明&quot;</span>
+nbNewSection( <span class="hljs-string">&quot;支持的操作说明&quot;</span>)
 nbText(<span class="hljs-string">&quot;&quot;&quot;
 - 四则运算：
   - 加法（+）：
@@ -385,7 +385,7 @@ nbText(<span class="hljs-string">&quot;&quot;&quot;
 
 
 
-nbNewSection <span class="hljs-string">&quot;错误处理说明&quot;</span>
+nbNewSection (<span class="hljs-string">&quot;错误处理说明&quot;</span>)
 nbText(<span class="hljs-string">&quot;&quot;&quot;
 - 除法除数为 0：
   &gt; 输入：10 0 /&lt;br&gt;
